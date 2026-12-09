@@ -36,20 +36,26 @@ export const projectLinks = {
   aml: { live: 'https://aml-risk-api-a453.onrender.com', code: 'https://github.com/srinidhigopalan/aml-risk-api' },
   ieee: { live: ieeeUrl, code: '' },
   nasa: { live: 'https://www.spaceappschallenge.org/2023/find-a-team/lambda-prime/?tab=details', code: '' },
-  lane: { live: '', code: '' },
-  carmex: { live: 'https://carmex-ibm-z-datathon.vercel.app/#home', code: '', extra: 'https://drive.google.com/file/d/1_qCBpUQYky2p9PYPqQP9vjcgg4B0_DJX/view' },
+  lane: { live: '', code: '', extra: 'https://drive.google.com/drive/folders/1T012VhasGeigwg9Z9V-YsqMtRKOimEsp' },
+  carmex: { live: 'https://carmex-ibm-z-datathon.vercel.app/#home', code: '', extra: 'https://drive.google.com/file/d/1_qCBpUQYky2p9PYPqQP9vjcgg4B0_DJX/view', award: 'https://drive.google.com/drive/folders/1HseMfilxYJ3XOW-8D5nYUjip-UN8eupM' },
   taskforge: { live: 'https://mern-final-project-frontend.vercel.app/', code: 'https://github.com/srinidhigopalan/TaskForge' },
   zerotrust: { live: '', code: '' },
   ecotrendz: { live: 'https://youtu.be/O9K1IcT2ta0', code: '' },
 };
 
+// Experience links (certificates, letters).
+export const experienceLinks = {
+  nus: 'https://drive.google.com/drive/folders/1T012VhasGeigwg9Z9V-YsqMtRKOimEsp',
+  techMahindra: '',
+};
+
 // Certification links, in the order they appear on the Education page.
 export const certifications = [
-  { name: 'AWS Certified Cloud Practitioner', url: '' },
-  { name: 'Practical Data Science on the Cloud · AWS and DeepLearning.AI', url: '' },
-  { name: 'Introduction to Generative AI', url: '' },
+  { name: 'AWS Certified Cloud Practitioner', url: 'https://drive.google.com/drive/folders/1q3NdSkoFEKksFzbzIWD8-D7YjeWsBjkl' },
+  { name: 'Practical Data Science on the Cloud · AWS and DeepLearning.AI', url: 'https://drive.google.com/drive/folders/1vHr37qH8CYnVcWQTzveN1Lm3A2Pdx1Hs' },
+  { name: 'Introduction to Generative AI · Google Cloud', url: 'https://drive.google.com/drive/folders/1xzCPdONcz1XKSutXXh2WjRpduptkBfEf' },
   { name: 'MERN Full Stack', url: '' },
-  { name: 'Financial Markets · Yale', url: '' },
-  { name: 'Behavioral Finance · Duke', url: '' },
-  { name: 'Financial Analysis and Investment Banking · Finlatics', url: '' },
+  { name: 'Financial Markets · Yale', url: 'https://drive.google.com/drive/folders/1p2EISX5evq_zY1UipeCGyZvHwpDtAZTN' },
+  { name: 'Behavioral Finance · Duke', url: 'https://drive.google.com/drive/folders/1-jeHZsEM1LjUAJUUDt6KRtFr8ZmqRIx4' },
+  { name: 'Financial Analysis and Investment Banking · Finlatics', url: 'https://drive.google.com/drive/folders/18hWGeHhBI6cvjeAehr4iwYYQn5ysN1zP' },
 ];
