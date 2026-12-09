@@ -49,3 +49,7 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+.social { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; color: #FBF1DE; font-weight: 600; border: 2px solid rgba(251,241,222,.25); transition: background .2s, border-color .2s; }
+.social:hover { color: #7A5038; background: #FBF1DE; border-color: #FBF1DE; }
+@media (max-width: 520px) { .social span { display: none; } .social { padding: 0 12px; } }
