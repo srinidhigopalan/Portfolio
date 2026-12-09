@@ -2,8 +2,8 @@
 // Leave a link as '' and its button simply won't appear on the site.
 
 export const contact = {
-  email: '',            // e.g. 'you@example.com'
-  linkedin: '',         // e.g. 'https://www.linkedin.com/in/your-name'
+  email: 'srinidhigopalan7@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/srinidhi-gopalan',
   github: 'https://github.com/srinidhigopalan',
   cv: '',               // e.g. '/Srinidhi_Gopalan_CV.pdf' (put the file in /public)
 };
