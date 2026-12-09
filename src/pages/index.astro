@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site.js';
+---
+<Base active="home" gap={88}>
+
+
+<section style="background: #F2DFC6; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; position: relative">
+<div id="cafe-outside" style="position: relative">
+<svg viewBox="0 0 560 440" role="img" aria-label="Illustration of a little café shopfront with a striped awning, a window showing a bar chart, a chalkboard sign and a sleeping cat" style="width: 100%; display: block">
+<rect width="560" height="440" fill="#F2DFC6"/>
+<rect x="0" y="370" width="560" height="70" fill="#D9BE9C"/>
+<g fill="#E8D2B2"><ellipse cx="40" cy="398" rx="22" ry="8"/><ellipse cx="110" cy="412" rx="24" ry="8"/><ellipse cx="190" cy="398" rx="22" ry="8"/><ellipse cx="270" cy="414" rx="24" ry="8"/><ellipse cx="350" cy="400" rx="22" ry="8"/><ellipse cx="430" cy="414" rx="24" ry="8"/><ellipse cx="510" cy="398" rx="22" ry="8"/></g>
+<rect x="60" y="70" width="330" height="300" fill="#C97B5A"/>
+<g fill="#B96A4B"><rect x="70" y="250" width="34" height="12"/><rect x="112" y="270" width="34" height="12"/><rect x="330" y="240" width="34" height="12"/><rect x="346" y="300" width="34" height="12"/><rect x="72" y="320" width="34" height="12"/></g>
+<rect x="80" y="44" width="290" height="48" rx="6" fill="#FBF1DE" stroke="#7A5038" stroke-width="3"/>
+<text x="225" y="78" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="28" fill="#7A5038">Srinidhi's</text>
+<g fill="#7A5038"><rect x="48" y="100" width="44" height="40"/><rect x="136" y="100" width="44" height="40"/><rect x="224" y="100" width="44" height="40"/><rect x="312" y="100" width="44" height="40"/></g>
+<g fill="#FBF1DE"><rect x="92" y="100" width="44" height="40"/><rect x="180" y="100" width="44" height="40"/><rect x="268" y="100" width="44" height="40"/><rect x="356" y="100" width="46" height="40"/></g>
+<g fill="#7A5038"><circle cx="70" cy="140" r="22"/><circle cx="158" cy="140" r="22"/><circle cx="246" cy="140" r="22"/><circle cx="334" cy="140" r="22"/></g>
+<g fill="#FBF1DE"><circle cx="114" cy="140" r="22"/><circle cx="202" cy="140" r="22"/><circle cx="290" cy="140" r="22"/><circle cx="379" cy="140" r="23"/></g>
+<rect x="84" y="186" width="170" height="130" rx="4" fill="#A9C9C1" stroke="#5B3A28" stroke-width="6"/>
+<line x1="169" y1="186" x2="169" y2="316" stroke="#5B3A28" stroke-width="4"/>
+<g fill="#FBF1DE"><rect x="104" y="270" width="16" height="30"/><rect x="126" y="250" width="16" height="50"/><rect x="186" y="236" width="16" height="64"/></g>
+<rect x="208" y="214" width="16" height="86" fill="#B5562F"/>
+<path d="M100 300 H 238" stroke="#5B3A28" stroke-width="2"/>
+<rect x="282" y="196" width="80" height="174" fill="#3B2618"/><rect x="290" y="206" width="64" height="160" fill="#F6DFA4" opacity="0.55"/><g id="cafe-door" style="transform-box: fill-box; transform-origin: left center; transition: transform 0.6s ease"><rect x="282" y="196" width="80" height="174" rx="4" fill="#7A5038"/>
+<rect x="292" y="208" width="60" height="70" rx="3" fill="#A9C9C1"/>
+<rect x="298" y="292" width="48" height="22" rx="3" fill="#FBF1DE" transform="rotate(-6 322 303)"/>
+<text x="322" y="308" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="11" fill="#7A5038" transform="rotate(-6 322 303)">OPEN</text>
+<circle cx="350" cy="292" r="3.5" fill="#F6DFA4"/></g>
+<line x1="440" y1="150" x2="440" y2="372" stroke="#3B2E2A" stroke-width="7"/>
+<path d="M424 150 H 456 L 450 120 H 430 Z" fill="#3B2E2A"/><rect x="432" y="126" width="16" height="20" fill="#F6DFA4"/>
+<path d="M466 372 L 484 268 H 532 L 550 372" fill="none" stroke="#A8774F" stroke-width="8" stroke-linejoin="round"/>
+<rect x="478" y="276" width="62" height="64" rx="3" fill="#3B2E2A"/>
+<text x="509" y="302" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#FBF1DE">open to</text>
+<text x="509" y="322" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#F6DFA4">data roles</text>
+<path d="M18 372 L 28 330 H 64 L 74 372 Z" fill="#B5562F"/>
+<g fill="#6E8F5E"><ellipse cx="34" cy="318" rx="12" ry="22" transform="rotate(-20 34 318)"/><ellipse cx="58" cy="316" rx="12" ry="22" transform="rotate(20 58 316)"/><ellipse cx="46" cy="304" rx="10" ry="24"/></g>
+<ellipse cx="210" cy="388" rx="44" ry="18" fill="#E0A468"/>
+<circle cx="250" cy="378" r="16" fill="#E0A468"/>
+<path d="M240 366 L 244 352 L 252 364 Z M256 364 L 262 352 L 264 368 Z" fill="#E0A468"/>
+<path d="M244 380 Q 248 383 252 380 M256 380 Q 260 383 264 380" fill="none" stroke="#5B3A28" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M168 392 C 150 400, 150 376, 172 380" fill="none" stroke="#E0A468" stroke-width="8" stroke-linecap="round"/>
+<g fill="none" stroke="#B5562F" stroke-width="2" stroke-linecap="round"><path d="M276 352 l 6 -6 m 0 6 l -6 -6"/></g>
+<text x="284" y="348" font-family="Fraunces, serif" font-style="italic" font-size="14" fill="#7A5038">z z</text>
+</svg>
+<button type="button" id="cafe-open" aria-label="Open the café door and step inside" style="position: absolute; left: 50%; top: 44%; width: 15%; height: 40%; border: none; border-radius: 6px; background: transparent; cursor: pointer"></button>
+<span id="cafe-hint" aria-hidden="true" style="position: absolute; left: 45%; top: 36%; transform: translateX(-20%); background: #3B2E2A; color: #FBF1DE; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity 0.3s; animation: bob 2.4s ease-in-out infinite">Tap the door to come in</span>
+</div>
+<div id="cafe-inside" style="position: relative" hidden>
+<svg viewBox="0 0 560 440" role="img" aria-label="Illustration of the inside of the café: a counter with an espresso machine, a menu chalkboard, hanging lamps, a sleeping cat and Srinidhi waving hello" style="width: 100%; display: block">
+<rect width="560" height="440" fill="#F2DFC6"/>
+<g fill="#E8D2B2"><rect x="0" y="0" width="560" height="14"/></g>
+<rect x="0" y="352" width="560" height="88" fill="#D9BE9C"/>
+<g fill="#C9A982"><rect x="0" y="352" width="40" height="44"/><rect x="80" y="352" width="40" height="44"/><rect x="160" y="352" width="40" height="44"/><rect x="240" y="352" width="40" height="44"/><rect x="320" y="352" width="40" height="44"/><rect x="400" y="352" width="40" height="44"/><rect x="480" y="352" width="40" height="44"/><rect x="40" y="396" width="40" height="44"/><rect x="120" y="396" width="40" height="44"/><rect x="200" y="396" width="40" height="44"/><rect x="280" y="396" width="40" height="44"/><rect x="360" y="396" width="40" height="44"/><rect x="440" y="396" width="40" height="44"/><rect x="520" y="396" width="40" height="44"/></g>
+<line x1="130" y1="0" x2="130" y2="58" stroke="#3B2E2A" stroke-width="3"/><path d="M106 82 L 130 56 L 154 82 Z" fill="#3B2E2A"/><ellipse cx="130" cy="86" rx="16" ry="6" fill="#F6DFA4"/>
+<line x1="430" y1="0" x2="430" y2="58" stroke="#3B2E2A" stroke-width="3"/><path d="M406 82 L 430 56 L 454 82 Z" fill="#3B2E2A"/><ellipse cx="430" cy="86" rx="16" ry="6" fill="#F6DFA4"/>
+<rect x="30" y="100" width="170" height="120" rx="6" fill="#3B2E2A" stroke="#A8774F" stroke-width="8"/>
+<text x="115" y="132" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-weight="700" font-size="20" fill="#F6DFA4">Today</text>
+<g font-family="Nunito, sans-serif" font-size="12" fill="#FBF1DE"><text x="48" y="156">Projects ........ 08</text><text x="48" y="176">Research ........ 01</text><text x="48" y="196">Experience .... 04</text></g>
+<g><rect x="380" y="112" width="150" height="8" rx="3" fill="#A8774F"/><rect x="392" y="88" width="20" height="24" rx="4" fill="#FBF1DE" stroke="#7A5038" stroke-width="2"/><rect x="420" y="80" width="22" height="32" rx="5" fill="#E0A468"/><rect x="450" y="92" width="18" height="20" rx="4" fill="#6E8F5E"/><rect x="476" y="84" width="22" height="28" rx="5" fill="#FBF1DE" stroke="#7A5038" stroke-width="2"/><rect x="380" y="166" width="150" height="8" rx="3" fill="#A8774F"/><circle cx="400" cy="152" r="12" fill="#EBC1C1"/><rect x="424" y="140" width="24" height="26" rx="5" fill="#F6DFA4"/><circle cx="470" cy="154" r="10" fill="#C9DCCF"/><rect x="490" y="144" width="22" height="22" rx="4" fill="#E0A468"/></g>
+<path d="M232 252 C 232 206, 250 192, 270 192 C 290 192, 308 206, 308 252 Z" fill="#B5562F"/>
+<rect x="250" y="206" width="40" height="46" rx="6" fill="#FBF1DE"/>
+<circle cx="270" cy="168" r="28" fill="#B98063"/>
+<path d="M242 166 C 240 138, 262 128, 280 132 C 296 136, 302 152, 298 166 C 290 150, 270 146, 254 152 C 250 156, 246 162, 242 166 Z" fill="#2B1D14"/>
+<circle cx="292" cy="130" r="12" fill="#2B1D14"/>
+<circle cx="260" cy="170" r="2.6" fill="#2B1D14"/><circle cx="280" cy="170" r="2.6" fill="#2B1D14"/>
+<path d="M261 182 Q 270 190 279 182" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="254" cy="180" r="4" fill="#E0A468" opacity="0.6"/><circle cx="286" cy="180" r="4" fill="#E0A468" opacity="0.6"/>
+<path d="M304 214 C 320 200, 326 176, 330 158" fill="none" stroke="#B5562F" stroke-width="12" stroke-linecap="round"/>
+<circle cx="331" cy="150" r="9" fill="#B98063"/>
+<g stroke="#B5562F" stroke-width="2.5" stroke-linecap="round"><path d="M344 140 l 8 -6"/><path d="M346 152 l 10 0"/><path d="M340 130 l 4 -8"/></g>
+<rect x="20" y="250" width="520" height="16" rx="4" fill="#A8774F"/>
+<rect x="34" y="266" width="492" height="90" fill="#7A5038"/>
+<g fill="#6B4632"><rect x="54" y="280" width="140" height="62" rx="6"/><rect x="210" y="280" width="140" height="62" rx="6"/><rect x="366" y="280" width="140" height="62" rx="6"/></g>
+<rect x="396" y="176" width="96" height="74" rx="8" fill="#4A2E1F"/><rect x="404" y="186" width="80" height="18" rx="4" fill="#A8774F"/><circle cx="424" cy="220" r="8" fill="#F6DFA4"/><circle cx="460" cy="220" r="8" fill="#F6DFA4"/><rect x="430" y="232" width="28" height="10" fill="#2B1D14"/>
+<path d="M434 244 H 454 L 452 252 H 436 Z" fill="#FBF1DE"/>
+<path d="M440 172 C 436 162, 446 158, 442 148" fill="none" stroke="#FBF1DE" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="110" cy="244" rx="34" ry="12" fill="#E0A468"/><circle cx="142" cy="236" r="12" fill="#E0A468"/><path d="M134 228 L 137 218 L 143 226 Z M146 226 L 151 218 L 152 230 Z" fill="#E0A468"/><path d="M137 238 Q 140 240 143 238 M146 238 Q 149 240 152 238" fill="none" stroke="#5B3A28" stroke-width="1.4" stroke-linecap="round"/><path d="M78 248 C 64 254, 66 236, 82 238" fill="none" stroke="#E0A468" stroke-width="6" stroke-linecap="round"/>
+<path d="M186 238 H 214 L 210 250 H 190 Z" fill="#FBF1DE" stroke="#7A5038" stroke-width="2"/><path d="M214 241 C 222 241, 222 248, 212 248" fill="none" stroke="#7A5038" stroke-width="2"/>
+</svg>
+<div role="status" class="bubble" style="position: absolute; left: 50%; top: 3%; max-width: 44%; background: #FFF8EA; border: 3px solid #7A5038; border-radius: 22px; padding: 12px 16px; box-sizing: border-box">
+<div class="soft" style="font-size: 22px; font-weight: 700; line-height: 1.1; color: #4A2E1F">Hi, welcome in!</div>
+<div style="font-size: 14px; line-height: 1.45; color: #6B4632; margin-top: 4px">I'm Srinidhi. What can I get you today?</div>
+</div>
+<div style="position: absolute; left: 4%; right: 4%; bottom: 4%; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<a href="/projects" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FBF1DE; color: #7A5038; font-weight: 700; font-size: 14px; border: 2px solid #7A5038">Projects</a>
+<a href="/research" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FBF1DE; color: #7A5038; font-weight: 700; font-size: 14px; border: 2px solid #7A5038">Research</a>
+<a href="/experience" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FBF1DE; color: #7A5038; font-weight: 700; font-size: 14px; border: 2px solid #7A5038">Experience</a>
+<a href="/contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #FBF1DE; color: #7A5038; font-weight: 700; font-size: 14px; border: 2px solid #7A5038; background: #7A5038; color: #FBF1DE">Say hello</a>
+</div>
+<button type="button" id="cafe-leave" style="position: absolute; left: 3%; top: 3%; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid #7A5038; background: #FBF1DE; color: #7A5038; font-family: Nunito, sans-serif; font-weight: 700; font-size: 13px; cursor: pointer">← Step outside</button>
+</div>
+</div>
+<div style="flex: 1 1 380px; padding: 40px clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #8A5A3C">HELLO, I'M</div>
+<h1 class="soft" style="margin: 0; font-size: clamp(52px, 5.4vw, 80px); font-weight: 700; line-height: 0.95; color: #4A2E1F">Srinidhi<br>Gopalan</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #6B4632">I build the pipelines, dashboards and models that teams run on. Off the clock you'll find me baking, cooking, or deep in a documentary, coffee in hand.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="/projects" style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; background: #7A5038; color: #FBF1DE; font-weight: 700; font-size: 15px">See projects</a>
+<a href={contact.cv || "/contact"} style="display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; border: 2px solid #7A5038; color: #7A5038; font-weight: 700; font-size: 15px">Download CV</a>
+</div>
+</div>
+</section>
+
+
+<style>
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+  #cafe-inside:not([hidden]) { animation: pop .45s ease both; }
+  #cafe-inside .bubble { animation: pop .5s .25s ease both; }
+  #cafe-open:hover { background: rgba(246,223,164,.25) !important; }
+</style>
+<script>
+  const outside = document.getElementById('cafe-outside');
+  const inside = document.getElementById('cafe-inside');
+  const door = document.getElementById('cafe-door');
+  const hint = document.getElementById('cafe-hint');
+  document.getElementById('cafe-open')?.addEventListener('click', () => {
+    if (door) door.style.transform = 'scaleX(0.12)';
+    if (hint) hint.style.opacity = '0';
+    setTimeout(() => {
+      outside.hidden = true;
+      inside.hidden = false;
+      document.getElementById('cafe-leave')?.focus();
+    }, 650);
+  });
+  document.getElementById('cafe-leave')?.addEventListener('click', () => {
+    inside.hidden = true;
+    outside.hidden = false;
+    if (door) door.style.transform = 'scaleX(1)';
+    if (hint) hint.style.opacity = '1';
+    document.getElementById('cafe-open')?.focus();
+  });
+</script>
+</Base>

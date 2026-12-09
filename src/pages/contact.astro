@@ -1,0 +1,175 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, formEndpoint, guestbook } from '../data/site.js';
+---
+<Base title="Contact" active="contact" gap={64}>
+
+
+<section style="background: #7A5038; color: #FBF1DE; border-radius: 28px; padding: 48px clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #F6DFA4">07 · CONTACT</div>
+<h1 class="soft" style="margin: 0; font-size: clamp(52px, 5.4vw, 80px); font-weight: 700; line-height: 0.95">Let's grab <span style="font-style: italic; color: #F6DFA4">a coffee</span></h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #EBD3B8; max-width: 520px">Hiring, collaborating, or just want to talk data, research or baking? Send me a note and I'll get back to you.</p>
+</div>
+<svg viewBox="0 0 200 170" aria-hidden="true" style="width: 200px; flex: 0 0 auto"><path d="M40 70 H 140 L 134 140 C 133 152, 123 160, 111 160 H 69 C 57 160, 47 152, 46 140 Z" fill="#FBF1DE"/><path d="M140 84 C 170 84, 170 124, 136 122" fill="none" stroke="#FBF1DE" stroke-width="8"/><ellipse cx="90" cy="74" rx="46" ry="8" fill="#A8774F"/><path d="M70 54 C 64 40, 80 34, 74 18 M100 54 C 94 40, 110 34, 104 18" fill="none" stroke="#F6DFA4" stroke-width="4" stroke-linecap="round"/><rect x="62" y="98" width="56" height="34" rx="4" fill="#B5562F"/><path d="M62 100 L 90 120 L 118 100" fill="none" stroke="#FBF1DE" stroke-width="3"/></svg>
+</section>
+
+<section id="message" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div class="stamp" style="flex: 1.5 1 440px">
+<form id="contact-form" novalidate style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 32px; display: flex; flex-direction: column; gap: 18px; margin: 0">
+<div class="soft" style="font-size: 30px; font-weight: 700">Send a message</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 14px; font-weight: 700; color: #6B4632">Your name</label><input id="c-name" type="text" name="name" autocomplete="name" placeholder="Priya Sharma" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F"/></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-email" style="font-size: 14px; font-weight: 700; color: #6B4632">Your email</label><input id="c-email" type="email" name="email" autocomplete="email" placeholder="priya@company.com" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F"/></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg" style="font-size: 14px; font-weight: 700; color: #6B4632">Message</label><textarea id="c-msg" rows="5" name="message" placeholder="Hi Srinidhi, I'd love to talk about a data science role on our team." style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F; resize: vertical; line-height: 1.5"></textarea></div>
+<div id="contact-error" role="alert" hidden style="font-size: 14px; font-weight: 700; color: #A3361F"></div>
+<div id="contact-sent" role="status" hidden style="font-size: 15px; font-weight: 700; color: #4F6E42; background: #DCE8DE; padding: 12px 16px; border-radius: 12px">Thanks! Your message is on its way.</div>
+<button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 30px; border-radius: 999px; border: none; background: #7A5038; color: #FBF1DE; font-family: Nunito, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Send message</button>
+</form>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+{contact.email && <a href={`mailto:${contact.email}`} style="background: #F6DFA4; border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; color: #4A2E1F"><span class="soft" style="font-size: 11px; letter-spacing: 0.2em; color: #8A5A3C">EMAIL</span><span class="soft" style="font-size: 22px; font-weight: 600">Write to me directly →</span></a>}
+{contact.linkedin && <a href={contact.linkedin} target="_blank" rel="noopener" style="background: #C9DCCF; border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; color: #4A2E1F"><span class="soft" style="font-size: 11px; letter-spacing: 0.2em; color: #4F6E42">LINKEDIN</span><span class="soft" style="font-size: 22px; font-weight: 600">Connect with me →</span></a>}
+{contact.github && <a href={contact.github} target="_blank" rel="noopener" style="background: #EBC1C1; border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; color: #4A2E1F"><span class="soft" style="font-size: 11px; letter-spacing: 0.2em; color: #8A3D3D">GITHUB</span><span class="soft" style="font-size: 22px; font-weight: 600">See my code →</span></a>}
+<div style="background: #3B2E2A; color: #FBF1DE; border-radius: 14px; border: 6px solid #A8774F; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px"><span class="soft" style="font-size: 20px; font-style: italic">Bengaluru, India</span><span style="font-size: 14px; color: #EBD3B8">Usually replies within a day or two</span></div>
+</div>
+</section>
+
+<section id="beans" class="gingham" style="border-radius: 28px; padding: 48px clamp(24px, 4vw, 56px) 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #8A5A3C">GUESTBOOK</div>
+<h2 class="soft" style="margin: 0; font-size: 52px; font-weight: 700; line-height: 1; background: #FBF1DE; padding: 10px 28px; border-radius: 999px">Leave me a coffee bean</h2>
+<p style="margin: 0; font-size: 16px; color: #4A2E1F; background: #FBF1DE; padding: 6px 16px; border-radius: 999px">Stopped by? Drop a bean in the jar and say hello.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: center">
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="width: 80px; height: 22px; background: #7A5038; border-radius: 6px 6px 0 0"></div>
+<div style="position: relative; width: 240px; height: 280px; margin-top: -14px; background: rgba(255,248,234,.7); border: 4px solid #FFF8EA; border-radius: 30px 30px 60px 60px; overflow: hidden">
+<div id="jar-beans"></div>
+<div style="position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: #FBF1DE; border: 2px solid #E3C9A8; border-radius: 8px; padding: 8px 14px; text-align: center"><div class="soft" style="font-size: 34px; font-weight: 700; color: #7A5038; line-height: 1"><span id="bean-count">0</span></div><div style="font-size: 12px; font-weight: 700; color: #6B4632"><span id="bean-label">beans so far</span></div></div>
+</div>
+</div>
+<form id="bean-form" novalidate style="position: relative; flex: 1 1 340px; max-width: 460px; background: #FFF8EA; border: 2px solid #E3C9A8; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px; margin: 0">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-name" style="font-size: 14px; font-weight: 700; color: #6B4632">Your name</label><input id="g-name" type="text" maxlength="40" name="name" placeholder="Arjun" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F"/></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="g-note" style="font-size: 14px; font-weight: 700; color: #6B4632">A short note <span style="font-weight: 400">(optional)</span></label><input id="g-note" type="text" maxlength="80" name="note" placeholder="Loved the drone tracking paper!" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F"/></div>
+<div id="bean-error" role="alert" hidden style="font-size: 14px; font-weight: 700; color: #A3361F"></div>
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>
+<button type="submit" style="min-height: 52px; padding: 0 28px; border-radius: 999px; border: none; background: #B5562F; color: #FBF1DE; font-family: Nunito, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Leave a bean</button>
+</form>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="soft" style="font-size: 22px; font-weight: 700; align-self: flex-start; background: #FBF1DE; padding: 6px 20px; border-radius: 999px">Recent visitors</div>
+<div id="bean-empty" style="background: #FFF8EA; border: 2px dashed #D8B98F; border-radius: 18px; padding: 22px; text-align: center; font-size: 15px; color: #6B4632">The jar's empty for now. Be the first to leave a bean.</div>
+<div id="visitors" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px">
+<template id="visitor-tpl"><div style="background: #FFF8EA; border: 2px solid #E3C9A8; border-radius: 18px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start">
+<svg viewBox="0 0 24 18" aria-hidden="true" style="width: 28px; flex: 0 0 auto; margin-top: 2px"><ellipse cx="12" cy="9" rx="11" ry="8" fill="#6B4632"/><path d="M4 11 C 9 5, 15 13, 20 7" fill="none" stroke="#3B2618" stroke-width="1.6" stroke-linecap="round"/></svg>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span data-f="name" style="font-weight: 700; font-size: 15px"></span><span data-f="note" style="font-size: 14px; color: #6B4632; line-height: 1.45"></span><span data-f="when" style="font-size: 12px; color: #8A5A3C"></span></div>
+</div></template>
+</div>
+</div>
+</section>
+
+
+<script define:vars={{ formEndpoint, email: contact.email, sbUrl: guestbook.supabaseUrl, sbKey: guestbook.supabaseAnonKey }}>
+  // ---------- Contact form ----------
+  const cf = document.getElementById('contact-form');
+  const cErr = document.getElementById('contact-error');
+  const cOk = document.getElementById('contact-sent');
+  const showErr = (msg) => { cErr.textContent = msg; cErr.hidden = !msg; if (msg) cOk.hidden = true; };
+  cf.addEventListener('input', () => { showErr(''); cOk.hidden = true; });
+  cf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(cf));
+    if (!d.name.trim()) return showErr('Add your name first.');
+    if (!/^\S+@\S+\.\S+$/.test(d.email.trim())) return showErr('Enter a valid email so I can reply.');
+    if (!d.message.trim()) return showErr('Write a message first.');
+    if (formEndpoint) {
+      try {
+        const r = await fetch(formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(cf) });
+        if (!r.ok) throw new Error();
+        cf.reset(); showErr(''); cOk.hidden = false;
+      } catch { showErr("That didn't send. Please try again in a moment."); }
+    } else if (email) {
+      const body = encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email);
+      window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Hello from your portfolio') + '&body=' + body;
+    } else {
+      showErr('The contact form is not connected yet.');
+    }
+  });
+
+  // ---------- Coffee bean guestbook ----------
+  const LOCAL = 'srinidhi-beans';
+  const remote = Boolean(sbUrl && sbKey);
+  const headers = { apikey: sbKey, Authorization: 'Bearer ' + sbKey, 'Content-Type': 'application/json' };
+  const bf = document.getElementById('bean-form');
+  const bErr = document.getElementById('bean-error');
+  const jar = document.getElementById('jar-beans');
+  const list = document.getElementById('visitors');
+  const tpl = document.getElementById('visitor-tpl');
+  const loadedAt = Date.now();
+  let beans = [];
+
+  const when = (iso) => {
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return Math.floor(s / 60) + ' min ago';
+    if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+  const render = () => {
+    const n = beans.length;
+    document.getElementById('bean-count').textContent = String(n);
+    document.getElementById('bean-label').textContent = n === 1 ? 'bean so far' : 'beans so far';
+    document.getElementById('bean-empty').hidden = n > 0;
+    jar.replaceChildren(...beans.slice(0, 160).map((_, i) => {
+      const b = document.createElement('span');
+      const row = Math.floor(i / 9), col = i % 9;
+      b.style.cssText = 'position:absolute;width:20px;height:14px;border-radius:50%;background:#6B4632;box-shadow:inset 0 0 0 2px #5A3A28;' +
+        'left:' + (14 + col * 23 + (row % 2) * 11) + 'px;bottom:' + (10 + row * 14) + 'px;transform:rotate(' + (((i * 47) % 70) - 35) + 'deg)';
+      return b;
+    }));
+    list.replaceChildren(...beans.slice(0, 30).map((v) => {
+      const node = tpl.content.firstElementChild.cloneNode(true);
+      node.querySelector('[data-f="name"]').textContent = v.name;
+      node.querySelector('[data-f="note"]').textContent = v.note || 'Left a bean.';
+      node.querySelector('[data-f="when"]').textContent = when(v.created_at);
+      return node;
+    }));
+  };
+  const load = async () => {
+    try {
+      if (remote) {
+        const r = await fetch(sbUrl + '/rest/v1/beans?select=name,note,created_at&order=created_at.desc&limit=200', { headers });
+        beans = r.ok ? await r.json() : [];
+      } else {
+        beans = JSON.parse(localStorage.getItem(LOCAL) || '[]');
+      }
+    } catch { beans = []; }
+    render();
+  };
+  const fail = (msg) => { bErr.textContent = msg; bErr.hidden = !msg; };
+  bf.addEventListener('input', () => fail(''));
+  bf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(bf));
+    const name = d.name.trim().slice(0, 40), note = d.note.trim().slice(0, 80);
+    if (!name) return fail('Add your name to leave a bean.');
+    if (d.website || Date.now() - loadedAt < 2500) return fail('Hmm, that was quick. Try again in a second.');
+    const last = Number(localStorage.getItem(LOCAL + '-last') || 0);
+    if (Date.now() - last < 60000) return fail('One bean a minute, please. Thanks for the enthusiasm!');
+    const bean = { name, note, created_at: new Date().toISOString() };
+    try {
+      if (remote) {
+        const r = await fetch(sbUrl + '/rest/v1/beans', { method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify({ name, note }) });
+        if (!r.ok) throw new Error();
+      } else {
+        localStorage.setItem(LOCAL, JSON.stringify([bean, ...beans].slice(0, 200)));
+      }
+      localStorage.setItem(LOCAL + '-last', String(Date.now()));
+      beans = [bean, ...beans]; bf.reset(); fail(''); render();
+    } catch { fail("The jar's lid is stuck. Please try again in a moment."); }
+  });
+  load();
+</script>
+</Base>

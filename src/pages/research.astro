@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { ieeeUrl } from '../data/site.js';
+---
+<Base title="Research" active="research" gap={72}>
+
+<section style="background: #7A5038; color: #FBF1DE; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center">
+<div style="flex: 1 1 380px; padding: 44px clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 18px; box-sizing: border-box">
+<a href="/projects" style="color: #F6DFA4; font-weight: 700; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">← Back to projects</a>
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #F6DFA4">03 · RESEARCH · IEEE XPLORE</div>
+<h1 class="soft" style="margin: 0; font-size: clamp(38px, 3.6vw, 54px); font-weight: 700; line-height: 1.05">UAV Based Real-Time Implementation of Vehicle Trajectory Tracking Systems</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #EBD3B8">Real-time vehicle trajectory tracking from drone footage, for intelligent transportation systems. Presented at an IEEE conference and published in IEEE Xplore.</p>
+<a href={ieeeUrl} target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 999px; background: #FBF1DE; color: #7A5038; font-weight: 700; font-size: 15px">Read the paper on IEEE Xplore ↗</a>
+</div>
+<div style="flex: 1 1 420px; padding: 24px; box-sizing: border-box">
+<div class="stamp" style="transform: rotate(2deg)">
+<div style="background: #F2DFC6; border: 2px solid #E3C9A8">
+<svg viewBox="0 0 520 340" role="img" aria-label="Illustration of a top-down road with two cars, their tracking boxes and predicted paths" style="width: 100%; display: block">
+<rect width="520" height="340" fill="#C9DCCF"/>
+<g fill="#6E8F5E"><circle cx="60" cy="60" r="26"/><circle cx="96" cy="44" r="20"/><circle cx="450" cy="270" r="28"/><circle cx="420" cy="296" r="18"/><circle cx="470" cy="70" r="22"/></g>
+<path d="M-20 280 C 140 260, 300 170, 540 70" fill="none" stroke="#B9A48A" stroke-width="96"/>
+<path d="M-20 280 C 140 260, 300 170, 540 70" fill="none" stroke="#FFF8EA" stroke-width="3" stroke-dasharray="18 16"/>
+<rect x="110" y="236" width="52" height="28" rx="8" fill="#B5562F"/><rect x="118" y="240" width="16" height="20" rx="3" fill="#A9C9C1"/>
+<rect x="100" y="226" width="72" height="48" rx="6" fill="none" stroke="#4A2E1F" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="100" y="204" width="76" height="18" rx="9" fill="#4A2E1F"/><text x="138" y="217" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="11" fill="#FBF1DE">car · 0.96</text>
+<path d="M172 246 C 220 236, 250 222, 290 204" fill="none" stroke="#4A2E1F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<rect x="320" y="150" width="62" height="32" rx="8" fill="#F6DFA4" stroke="#7A5038" stroke-width="2"/><rect x="328" y="155" width="18" height="22" rx="3" fill="#A9C9C1"/>
+<rect x="310" y="140" width="82" height="52" rx="6" fill="none" stroke="#B5562F" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="310" y="118" width="88" height="18" rx="9" fill="#B5562F"/><text x="354" y="131" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="11" fill="#FBF1DE">truck · 0.98</text>
+<path d="M392 160 C 430 146, 460 134, 490 120" fill="none" stroke="#B5562F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle cx="492" cy="119" r="7" fill="#B5562F"/>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1.4 1 420px; display: flex; flex-direction: column; gap: 14px">
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #8A5A3C">ABSTRACT</div>
+<p class="soft" style="margin: 0; font-size: 24px; line-height: 1.45; font-weight: 400">An AI-integrated UAV system that combines YOLOv8 object detection with DeepSORT for robust multi-vehicle tracking, even when vehicles are partly hidden. LSTM-based temporal modelling then predicts each vehicle's path.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #6B4632">Trained and evaluated on urban traffic video from Ho Chi Minh City, the system delivers reliable trajectory forecasts that adapt to varied traffic conditions, for smarter mobility applications.</p>
+<a href={ieeeUrl} target="_blank" rel="noopener" style="align-self: flex-start; font-weight: 700; font-size: 15px; color: #B5562F; border-bottom: 2px solid #B5562F; padding-bottom: 2px">Full paper on IEEE Xplore ↗</a>
+</div>
+<div style="flex: 1 1 280px; background: #F6DFA4; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div class="soft" style="font-size: 24px; font-weight: 700">Tools</div>
+<div style="display: flex; flex-direction: column; font-size: 15px; font-weight: 600">
+<span style="padding: 9px 0; border-bottom: 1px dashed #C9A27E">Drone traffic video</span>
+<span style="padding: 9px 0; border-bottom: 1px dashed #C9A27E">YOLOv8 · detection</span>
+<span style="padding: 9px 0; border-bottom: 1px dashed #C9A27E">DeepSORT · tracking</span>
+<span style="padding: 9px 0; border-bottom: 1px dashed #C9A27E">LSTM · path prediction</span>
+<span style="padding: 9px 0">Python</span>
+</div>
+</div>
+</section>
+
+<section class="gingham" style="border-radius: 28px; padding: 44px clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 28px">
+<h2 class="soft" style="margin: 0; align-self: center; font-size: 44px; font-weight: 700; background: #FBF1DE; padding: 8px 28px; border-radius: 999px">Method</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div style="background: #FFF8EA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span class="soft" style="width: 52px; height: 52px; border-radius: 50%; background: #7A5038; color: #FBF1DE; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700">1</span><span class="soft" style="font-size: 24px; font-weight: 600">Detect</span><span style="font-size: 15px; line-height: 1.6; color: #6B4632">YOLOv8 finds every vehicle in each frame.</span></div>
+<div style="background: #FFF8EA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span class="soft" style="width: 52px; height: 52px; border-radius: 50%; background: #7A5038; color: #FBF1DE; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700">2</span><span class="soft" style="font-size: 24px; font-weight: 600">Track</span><span style="font-size: 15px; line-height: 1.6; color: #6B4632">DeepSORT keeps each vehicle's identity across frames, even through occlusion.</span></div>
+<div style="background: #FFF8EA; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px"><span class="soft" style="width: 52px; height: 52px; border-radius: 50%; background: #B5562F; color: #FBF1DE; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700">3</span><span class="soft" style="font-size: 24px; font-weight: 600">Predict</span><span style="font-size: 15px; line-height: 1.6; color: #6B4632">An LSTM learns each path and forecasts the next positions.</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="text-align: center"><div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #8A5A3C">RESULTS</div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px">
+<div class="stamp" style="transform: rotate(-2deg)"><div style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 26px; text-align: center"><div class="soft" style="font-size: 56px; font-weight: 700; color: #B5562F; line-height: 1">99.38%</div><div style="font-size: 14px; font-weight: 600; color: #6B4632; margin-top: 8px">test accuracy</div></div></div>
+<div class="stamp" style="transform: rotate(1.5deg)"><div style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 26px; text-align: center"><div class="soft" style="font-size: 56px; font-weight: 700; color: #7A5038; line-height: 1">1.5 fps</div><div style="font-size: 14px; font-weight: 600; color: #6B4632; margin-top: 8px">real-time inference</div></div></div>
+<div class="stamp" style="transform: rotate(-1deg)"><div style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 26px; text-align: center"><div class="soft" style="font-size: 56px; font-weight: 700; color: #7A5038; line-height: 1">0.9967</div><div style="font-size: 14px; font-weight: 600; color: #6B4632; margin-top: 8px">peak precision</div></div></div>
+</div>
+</section>
+
+</Base>

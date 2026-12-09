@@ -1,0 +1,55 @@
+// Everything you might want to change lives here.
+// Leave a link as '' and its button simply won't appear on the site.
+
+export const contact = {
+  email: '',            // e.g. 'you@example.com'
+  linkedin: '',         // e.g. 'https://www.linkedin.com/in/your-name'
+  github: '',           // e.g. 'https://github.com/your-name'
+  cv: '',               // e.g. '/Srinidhi_Gopalan_CV.pdf' (put the file in /public)
+};
+
+// Contact form: create a free form at https://formspree.io and paste its URL here.
+// While empty, the form opens the visitor's email app instead (if an email is set above).
+export const formEndpoint = '';
+
+// Coffee bean guestbook: paste your Supabase project URL and public "anon" key.
+// While empty, beans are only kept in the visitor's own browser.
+export const guestbook = {
+  supabaseUrl: '',
+  supabaseAnonKey: '',
+};
+
+export const nav = [
+  { href: '/', label: 'Home', num: '01', key: 'home' },
+  { href: '/projects', label: 'Projects', num: '02', key: 'projects' },
+  { href: '/research', label: 'Research', num: '03', key: 'research' },
+  { href: '/experience', label: 'Experience', num: '04', key: 'experience' },
+  { href: '/education', label: 'Education', num: '05', key: 'education' },
+  { href: '/interests', label: 'Interests', num: '06', key: 'interests' },
+  { href: '/contact', label: 'Contact', num: '07', key: 'contact' },
+];
+
+export const ieeeUrl = 'https://ieeexplore.ieee.org/abstract/document/11140892';
+
+// Project links. live = demo / paper / video, code = GitHub repo.
+export const projectLinks = {
+  aml: { live: 'https://aml-risk-api-a453.onrender.com', code: '' },
+  ieee: { live: ieeeUrl, code: '' },
+  nasa: { live: '', code: '' },
+  lane: { live: '', code: '' },
+  carmex: { live: '', code: '' },
+  taskforge: { live: '', code: '' },
+  zerotrust: { live: '', code: '' },
+  ecotrendz: { live: 'https://youtu.be/O9K1IcT2ta0', code: '' },
+};
+
+// Certification links, in the order they appear on the Education page.
+export const certifications = [
+  { name: 'AWS Certified Cloud Practitioner', url: '' },
+  { name: 'Practical Data Science on the Cloud · AWS and DeepLearning.AI', url: '' },
+  { name: 'Introduction to Generative AI', url: '' },
+  { name: 'MERN Full Stack', url: '' },
+  { name: 'Financial Markets · Yale', url: '' },
+  { name: 'Behavioral Finance · Duke', url: '' },
+  { name: 'Financial Analysis and Investment Banking · Finlatics', url: '' },
+];

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { certifications } from '../data/site.js';
+---
+<Base title="Education" active="education" gap={56}>
+
+<section style="background: #7A5038; color: #FBF1DE; border-radius: 28px; padding: 48px clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px">
+<div class="soft" style="font-size: 12px; letter-spacing: 0.24em; color: #F6DFA4">05 · EDUCATION</div>
+<h1 class="soft" style="margin: 0; font-size: clamp(52px, 5.4vw, 80px); font-weight: 700; line-height: 0.95">Where I <span style="font-style: italic; color: #F6DFA4">learned</span></h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #EBD3B8; max-width: 520px">A degree in computer science with a focus on AI and robotics, and a habit of picking up new courses along the way.</p>
+</div>
+<svg viewBox="0 0 220 170" aria-hidden="true" style="width: 210px; flex: 0 0 auto"><path d="M20 66 L 110 26 L 200 66 L 110 106 Z" fill="#FBF1DE"/><path d="M60 84 V 124 C 60 140, 160 140, 160 124 V 84 L 110 106 Z" fill="#E3C9A8"/><path d="M200 66 V 112" stroke="#F6DFA4" stroke-width="4"/><circle cx="200" cy="118" r="8" fill="#F6DFA4"/><rect x="34" y="138" width="80" height="22" rx="4" fill="#FBF1DE" transform="rotate(-8 74 149)"/><path d="M44 146 H 100" stroke="#B5562F" stroke-width="3" transform="rotate(-8 74 149)"/></svg>
+</section>
+<section id="degrees" class="gingham" style="border-radius: 28px; padding: 48px clamp(24px, 4vw, 56px) 52px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1.5 1 420px; background: #FBE7B5; background-image: repeating-linear-gradient(90deg, rgba(255,248,234,.75) 0 18px, transparent 18px 36px); border-radius: 18px; padding: 18px">
+<div class="stamp" style="height: 100%; box-sizing: border-box"><div style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; height: 100%; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap"><span class="soft" style="font-size: 14px; font-weight: 600; color: #B5562F">2021 — 2025</span><span class="soft" style="font-size: 11px; letter-spacing: 0.18em; color: #FBF1DE; background: #7A5038; padding: 4px 10px; border-radius: 999px">BACHELOR'S DEGREE</span></div>
+<div class="soft" style="font-size: 30px; font-weight: 700; line-height: 1.15">B.Tech, Computer Science and Engineering</div>
+<div style="font-size: 16px; font-weight: 700; color: #8A5A3C">Specialisation in AI and Robotics</div>
+<div style="font-size: 15px; color: #6B4632">Vellore Institute of Technology · Chennai</div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap; padding-top: 10px; border-top: 2px dashed #E3C9A8; margin-top: 4px">
+<div><div class="soft" style="font-size: 36px; font-weight: 700; color: #B5562F; line-height: 1">8.96</div><div style="font-size: 13px; font-weight: 700; color: #6B4632">CGPA out of 10</div></div>
+<div><div class="soft" style="font-size: 36px; font-weight: 700; color: #7A5038; line-height: 1">IEEE</div><div style="font-size: 13px; font-weight: 700; color: #6B4632">paper published</div></div>
+<div><div class="soft" style="font-size: 36px; font-weight: 700; color: #7A5038; line-height: 1">2</div><div style="font-size: 13px; font-weight: 700; color: #6B4632">global-stage wins</div></div>
+</div>
+</div></div>
+</div>
+<div style="flex: 1 1 280px; background: #FFF8EA; border: 2px solid #E3C9A8; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 12px">
+<span class="soft" style="font-size: 14px; font-weight: 600; color: #B5562F">2019 — 2021</span>
+<div class="soft" style="font-size: 26px; font-weight: 700; line-height: 1.15">Class XII, CBSE</div>
+<div style="font-size: 15px; color: #6B4632">St. Francis de Sales Senior Secondary School · New Delhi</div>
+<div style="margin-top: auto; padding-top: 10px; border-top: 2px dashed #E3C9A8"><div class="soft" style="font-size: 36px; font-weight: 700; color: #B5562F; line-height: 1">95.6%</div><div style="font-size: 13px; font-weight: 700; color: #6B4632">final score</div></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="soft" style="font-size: 22px; font-weight: 700; align-self: flex-start; background: #FBF1DE; padding: 6px 20px; border-radius: 999px">Certifications</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">{certifications.map((c) => c.url
+  ? <a href={c.url} target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 999px; background: #FFF8EA; border: 2px solid #E3C9A8; color: #4A2E1F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #B5562F"></span>{c.name}<span style="color: #B5562F">↗</span></a>
+  : <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 999px; background: #FFF8EA; border: 2px solid #E3C9A8; color: #4A2E1F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #B5562F"></span>{c.name}</span>)}</div>
+</div>
+</section>
+
+</Base>
