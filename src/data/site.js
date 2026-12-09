@@ -4,7 +4,7 @@
 export const contact = {
   email: '',            // e.g. 'you@example.com'
   linkedin: '',         // e.g. 'https://www.linkedin.com/in/your-name'
-  github: '',           // e.g. 'https://github.com/your-name'
+  github: 'https://github.com/srinidhigopalan',
   cv: '',               // e.g. '/Srinidhi_Gopalan_CV.pdf' (put the file in /public)
 };
 
@@ -33,12 +33,12 @@ export const ieeeUrl = 'https://ieeexplore.ieee.org/abstract/document/11140892';
 
 // Project links. live = demo / paper / video, code = GitHub repo.
 export const projectLinks = {
-  aml: { live: 'https://aml-risk-api-a453.onrender.com', code: '' },
+  aml: { live: 'https://aml-risk-api-a453.onrender.com', code: 'https://github.com/srinidhigopalan/aml-risk-api' },
   ieee: { live: ieeeUrl, code: '' },
   nasa: { live: '', code: '' },
   lane: { live: '', code: '' },
   carmex: { live: '', code: '' },
-  taskforge: { live: '', code: '' },
+  taskforge: { live: '', code: 'https://github.com/srinidhigopalan/TaskForge' },
   zerotrust: { live: '', code: '' },
   ecotrendz: { live: 'https://youtu.be/O9K1IcT2ta0', code: '' },
 };
