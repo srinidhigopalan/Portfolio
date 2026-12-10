@@ -10,7 +10,7 @@ export const contact = {
 
 // Contact form: create a free form at https://formspree.io and paste its URL here.
 // While empty, the form opens the visitor's email app instead (if an email is set above).
-export const formEndpoint = '';
+export const formEndpoint = 'https://formspree.io/f/xdezaqez';
 
 // Coffee bean guestbook (Supabase). Set up the table once with supabase/guestbook.sql,
 // then paste the Project URL and the public key (publishable or anon) here.
