@@ -17,8 +17,8 @@ export const formEndpoint = '';
 // These two values are safe to be public: the database only lets visitors read and add beans.
 // While empty, beans are only kept in the visitor's own browser.
 export const guestbook = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://gyvrbctkkgmikmwdpfid.supabase.co',
+  supabaseAnonKey: 'sb_publishable_dFGTppeQQKvxrLqGYRrI9w__xi1mYEU',
 };
 
 export const nav = [
