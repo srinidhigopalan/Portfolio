@@ -12,7 +12,9 @@ export const contact = {
 // While empty, the form opens the visitor's email app instead (if an email is set above).
 export const formEndpoint = '';
 
-// Coffee bean guestbook: paste your Supabase project URL and public "anon" key.
+// Coffee bean guestbook (Supabase). Set up the table once with supabase/guestbook.sql,
+// then paste the Project URL and the public key (publishable or anon) here.
+// These two values are safe to be public: the database only lets visitors read and add beans.
 // While empty, beans are only kept in the visitor's own browser.
 export const guestbook = {
   supabaseUrl: '',

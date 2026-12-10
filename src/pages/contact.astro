@@ -101,7 +101,9 @@ import { contact, formEndpoint, guestbook } from '../data/site.js';
   // ---------- Coffee bean guestbook ----------
   const LOCAL = 'srinidhi-beans';
   const remote = Boolean(sbUrl && sbKey);
-  const headers = { apikey: sbKey, Authorization: 'Bearer ' + sbKey, 'Content-Type': 'application/json' };
+  const headers = { apikey: sbKey, 'Content-Type': 'application/json' };
+  // Older Supabase "anon" keys are JWTs and also go in the Authorization header; new "publishable" keys don't.
+  if (sbKey && !sbKey.startsWith('sb_')) headers.Authorization = 'Bearer ' + sbKey;
   const bf = document.getElementById('bean-form');
   const bErr = document.getElementById('bean-error');
   const jar = document.getElementById('jar-beans');
@@ -162,7 +164,12 @@ import { contact, formEndpoint, guestbook } from '../data/site.js';
     try {
       if (remote) {
         const r = await fetch(sbUrl + '/rest/v1/beans', { method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify({ name, note }) });
-        if (!r.ok) throw new Error();
+        if (!r.ok) {
+          const msg = (await r.text()).toLowerCase();
+          if (msg.includes('one bean a minute')) return fail('One bean a minute, please. Thanks for the enthusiasm!');
+          if (msg.includes('jar is busy')) return fail("The jar's a bit busy right now. Try again in a minute.");
+          throw new Error();
+        }
       } else {
         localStorage.setItem(LOCAL, JSON.stringify([bean, ...beans].slice(0, 200)));
       }
