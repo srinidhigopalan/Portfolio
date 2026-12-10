@@ -16,7 +16,7 @@ import { contact, formEndpoint, guestbook } from '../data/site.js';
 
 <section id="message" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <div class="stamp" style="flex: 1.5 1 440px">
-<form id="contact-form" novalidate style="background: #FFF8EA; border: 2px solid #E3C9A8; padding: 32px; display: flex; flex-direction: column; gap: 18px; margin: 0">
+<form id="contact-form" novalidate style="position: relative; background: #FFF8EA; border: 2px solid #E3C9A8; padding: 32px; display: flex; flex-direction: column; gap: 18px; margin: 0">
 <div class="soft" style="font-size: 30px; font-weight: 700">Send a message</div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-name" style="font-size: 14px; font-weight: 700; color: #6B4632">Your name</label><input id="c-name" type="text" name="name" autocomplete="name" placeholder="Priya" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F"/></div>
@@ -25,6 +25,8 @@ import { contact, formEndpoint, guestbook } from '../data/site.js';
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg" style="font-size: 14px; font-weight: 700; color: #6B4632">Message</label><textarea id="c-msg" rows="5" name="message" placeholder="Hi Srinidhi, I'd love to talk about a data science role on our team." style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 2px solid #E3C9A8; background: #FBF1DE; font-family: Nunito, sans-serif; font-size: 15px; color: #4A2E1F; resize: vertical; line-height: 1.5"></textarea></div>
 <div id="contact-error" role="alert" hidden style="font-size: 14px; font-weight: 700; color: #A3361F"></div>
 <div id="contact-sent" role="status" hidden style="font-size: 15px; font-weight: 700; color: #4F6E42; background: #DCE8DE; padding: 12px 16px; border-radius: 12px">Thanks! Your message is on its way.</div>
+<input type="hidden" name="_subject" value="New message from your portfolio"/>
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"/></label></div>
 <button type="submit" style="align-self: flex-start; min-height: 52px; padding: 0 30px; border-radius: 999px; border: none; background: #7A5038; color: #FBF1DE; font-family: Nunito, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer">Send message</button>
 </form>
 </div>
@@ -84,12 +86,16 @@ import { contact, formEndpoint, guestbook } from '../data/site.js';
     if (!d.name.trim()) return showErr('Add your name first.');
     if (!/^\S+@\S+\.\S+$/.test(d.email.trim())) return showErr('Enter a valid email so I can reply.');
     if (!d.message.trim()) return showErr('Write a message first.');
+    if (d._gotcha) return;
+    const btn = cf.querySelector('button[type=submit]');
     if (formEndpoint) {
+      btn.disabled = true; btn.textContent = 'Sending…';
       try {
         const r = await fetch(formEndpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(cf) });
         if (!r.ok) throw new Error();
         cf.reset(); showErr(''); cOk.hidden = false;
       } catch { showErr("That didn't send. Please try again in a moment."); }
+      btn.disabled = false; btn.textContent = 'Send message';
     } else if (email) {
       const body = encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email);
       window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Hello from your portfolio') + '&body=' + body;

@@ -30,16 +30,22 @@ const footerLinks = [
 <body>
 <div class="shell">
   <div class="shell-row">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div style="background: #7A5038; color: #FBF1DE; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
-        <svg viewBox="0 0 280 46" aria-hidden="true" style="display: block; width: 100%"><rect x="0" y="0" width="280" height="30" fill="#FBF1DE"/><g fill="#B5562F"><rect x="0" width="35" height="30"/><rect x="70" width="35" height="30"/><rect x="140" width="35" height="30"/><rect x="210" width="35" height="30"/><circle cx="17.5" cy="30" r="17.5"/><circle cx="87.5" cy="30" r="17.5"/><circle cx="157.5" cy="30" r="17.5"/><circle cx="227.5" cy="30" r="17.5"/></g><g fill="#FBF1DE"><circle cx="52.5" cy="30" r="17.5"/><circle cx="122.5" cy="30" r="17.5"/><circle cx="192.5" cy="30" r="17.5"/><circle cx="262.5" cy="30" r="17.5"/></g></svg>
-        <div style="padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 22px">
-          <a href="/" style="text-align: center; display: flex; flex-direction: column; gap: 6px; color: #FBF1DE">
-            <span class="soft" style="font-size: 11px; letter-spacing: 0.24em; color: #F6DFA4">WHERE DATA MEETS CRAFT</span>
-            <span class="soft" style="font-size: 40px; font-weight: 700; line-height: 1">Srinidhi's</span>
-            <span style="font-size: 13px; color: #EBD3B8">Data analyst · Bengaluru</span>
-          </a>
-          <nav aria-label="Pages" style="display: flex; flex-direction: column; gap: 6px">
+        <svg class="awning" viewBox="0 0 280 46" aria-hidden="true" style="display: block; width: 100%"><rect x="0" y="0" width="280" height="30" fill="#FBF1DE"/><g fill="#B5562F"><rect x="0" width="35" height="30"/><rect x="70" width="35" height="30"/><rect x="140" width="35" height="30"/><rect x="210" width="35" height="30"/><circle cx="17.5" cy="30" r="17.5"/><circle cx="87.5" cy="30" r="17.5"/><circle cx="157.5" cy="30" r="17.5"/><circle cx="227.5" cy="30" r="17.5"/></g><g fill="#FBF1DE"><circle cx="52.5" cy="30" r="17.5"/><circle cx="122.5" cy="30" r="17.5"/><circle cx="192.5" cy="30" r="17.5"/><circle cx="262.5" cy="30" r="17.5"/></g></svg>
+        <div class="side-inner" style="padding: 18px 24px 26px; display: flex; flex-direction: column; gap: 22px">
+          <div class="brand-row">
+            <a href="/" class="brand" style="text-align: center; display: flex; flex-direction: column; gap: 6px; color: #FBF1DE">
+              <span class="soft brand-tag" style="font-size: 11px; letter-spacing: 0.24em; color: #F6DFA4">WHERE DATA MEETS CRAFT</span>
+              <span class="soft brand-name" style="font-size: 40px; font-weight: 700; line-height: 1">Srinidhi's</span>
+              <span class="brand-sub" style="font-size: 13px; color: #EBD3B8">Data analyst · Bengaluru</span>
+            </a>
+            <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-close" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="menu-label">Menu</span>
+            </button>
+          </div>
+          <nav id="site-nav" aria-label="Pages" style="display: flex; flex-direction: column; gap: 6px">
             {nav.map((item) => (
               <a href={item.href} class:list={['nav-link', { active: item.key === active }]} aria-current={item.key === active ? 'page' : undefined}>
                 <span>{item.label}</span><span class="soft num">{item.num}</span>
@@ -48,7 +54,7 @@ const footerLinks = [
           </nav>
         </div>
       </div>
-      <div style="background: #3B2E2A; color: #FBF1DE; border-radius: 14px; border: 6px solid #A8774F; padding: 18px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px">
+      <div class="chalk" style="background: #3B2E2A; color: #FBF1DE; border-radius: 14px; border: 6px solid #A8774F; padding: 18px 20px; text-align: center; display: flex; flex-direction: column; gap: 6px">
         <div class="soft" style="font-size: 22px; font-style: italic">Now open</div>
         <div style="font-size: 14px; line-height: 1.5; color: #EBD3B8">for data and machine learning roles</div>
         <a href="/contact" style="font-size: 13px; font-weight: 700; color: #F6DFA4; margin-top: 4px">Say hello →</a>
@@ -76,6 +82,16 @@ const footerLinks = [
   </footer>
 </div>
 <script>
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.getElementById('menu-btn');
+  const menuLabel = document.getElementById('menu-label');
+  const setMenu = (open) => {
+    sidebar.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuLabel.textContent = open ? 'Close' : 'Menu';
+  };
+  menuBtn?.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sidebar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   document.querySelectorAll('a[href^="http"]').forEach((a) => {
     if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   });

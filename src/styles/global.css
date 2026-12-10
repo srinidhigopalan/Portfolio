@@ -38,10 +38,29 @@ button { font-family: inherit; }
 .nav-link.active .num { color: #B5562F; }
 
 /* Phones: sidebar becomes a top bar, page gets side padding */
+.brand-row { display: flex; flex-direction: column; align-items: center; }
+.menu-btn { display: none; }
+
+/* Phones and small tablets: the side panel becomes a sticky top bar with a menu button */
 @media (max-width: 860px) {
   .page { padding: 16px 16px 56px; }
-  .sidebar { padding: 16px 16px 0; }
+  .sidebar { position: sticky; top: 0; z-index: 50; padding: 10px 12px 0; gap: 10px; background: #FBF1DE; }
+  .sidebar .awning { display: none; }
+  .side-inner { padding: 12px 14px !important; gap: 12px !important; }
+  .brand-row { flex-direction: row; justify-content: space-between; gap: 12px; }
+  .brand { text-align: left !important; gap: 0 !important; }
+  .brand-tag, .brand-sub { display: none; }
+  .brand-name { font-size: 28px !important; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid rgba(251,241,222,.35); background: transparent; color: #FBF1DE; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .menu-btn .i-close { display: none; }
+  .sidebar.open .menu-btn .i-open { display: none; }
+  .sidebar.open .menu-btn .i-close { display: inline; }
+  .sidebar:not(.open) #site-nav, .sidebar:not(.open) .chalk { display: none !important; }
+  .sidebar.open { max-height: 100vh; overflow-y: auto; padding-bottom: 12px; }
+  .sidebar.open #site-nav { animation: drop .25s ease both; }
+  .sidebar .chalk { padding: 12px 16px !important; }
 }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* Gentle motion */
 .lift { transition: transform .25s ease; }
